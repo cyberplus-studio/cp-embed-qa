@@ -1,0 +1,38 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>QA-01 osadzenie (DEV)</title><meta name="referrer" content="no-referrer"></head><body style="font-family:system-ui;max-width:760px;margin:24px auto;padding:0 12px"><h1>QA-01: rodzic z no-referrer</h1><p><a href="./">v1 auto</a> · <a href="legacy.html">stary snippet</a> · <a href="modal.html">modal stała wysokość</a> · <a href="no-referrer.html">no-referrer</a></p><p style="color:#555">Strona testowa QA-01 dla środowiska DEV CP Studio. Nie zawiera danych ani sekretów. Formularz w ramce pochodzi ze studio.dev.c-plus.pl.</p><h2>v1</h2><iframe id="cp-form-31fa9c0084f64fae" src="https://studio.dev.c-plus.pl/zapisy/31fa9c0084f64faea0def6f53af40395c0493fefa2f943c780fca8cd616cd62a/embed" title="Formularz zapisów" loading="lazy" style="display:block;width:100%;height:720px;border:0"></iframe>
+<p style="margin:8px 0 0;font-size:14px"><a href="https://studio.dev.c-plus.pl/zapisy/31fa9c0084f64faea0def6f53af40395c0493fefa2f943c780fca8cd616cd62a" target="_blank" rel="noopener">Otwórz formularz w nowym oknie</a></p>
+<script>
+(function(){
+var frame=document.getElementById("cp-form-31fa9c0084f64fae");
+var origin="https://studio.dev.c-plus.pl";
+var ready=false,tries=0;
+if(!frame)return;
+function hello(){
+if(ready||!frame.contentWindow)return;
+frame.contentWindow.postMessage({type:"cp-studio:v1:hello"},origin);
+if(tries++<4)setTimeout(hello,500*tries);
+}
+frame.addEventListener("load",function(){ready=false;tries=0;hello();});
+window.addEventListener("message",function(event){
+var data=event.data;
+if(event.origin!==origin||event.source!==frame.contentWindow||!data||typeof data!=="object")return;
+if(data.type==="cp-studio:v1:ready"){ready=true;return;}
+if(data.type!=="cp-studio:v1:resize"&&data.type!=="cp-studio:recruitment-resize")return;
+var height=Number(data.height);
+if(Number.isFinite(height)&&height>=200&&height<=12000)frame.style.height=Math.ceil(height)+"px";
+});
+})();
+</script><h2>Stary snippet</h2><iframe id="cp-recruitment-31fa9c0084f64faea0def6f53af40395c0493fefa2f943c780fca8cd616cd62a" src="https://studio.dev.c-plus.pl/zapisy/31fa9c0084f64faea0def6f53af40395c0493fefa2f943c780fca8cd616cd62a/embed" title="Formularz naboru" loading="lazy" style="display:block;width:100%;height:900px;min-height:420px;border:0"></iframe>
+<script>
+(function(){
+var frame=document.getElementById("cp-recruitment-31fa9c0084f64faea0def6f53af40395c0493fefa2f943c780fca8cd616cd62a");
+var trustedOrigin="https://studio.dev.c-plus.pl";
+if(!frame)return;
+window.addEventListener("message",function(event){
+var data=event.data;
+if(event.origin!==trustedOrigin||event.source!==frame.contentWindow||!data||data.type!=="cp-studio:recruitment-resize")return;
+var height=Number(data.height);
+if(Number.isFinite(height)&&height>=320&&height<=12000)frame.style.height=Math.ceil(height)+"px";
+});
+})();
+</script><h2>Komunikaty od ramki (tylko typ i klucze)</h2><ol id="log" style="font:13px monospace"></ol>
+<script>window.addEventListener("message",function(e){var d=e.data;var li=document.createElement("li");li.textContent=new Date().toISOString().slice(11,19)+" "+e.origin+" "+(d&&d.type)+" klucze="+(d&&typeof d==="object"?Object.keys(d).join(","):typeof d)+(d&&d.height?" h="+d.height:"");document.getElementById("log").appendChild(li);});</script></body></html>
